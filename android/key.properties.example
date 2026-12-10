@@ -1,0 +1,8 @@
+# Copy this file to android/key.properties (git-ignored) and fill in the real
+# keystore path and credentials. Never commit android/key.properties or the
+# keystore itself; keep the keystore safely with your .embk backups (D-024).
+# storeFile is relative to android/ or absolute; keep the keystore OUTSIDE the repo.
+storeFile=C:/Users/<you>/pfm-keys/pfm-release.jks
+storePassword=CHANGE_ME
+keyAlias=pfm
+keyPassword=CHANGE_ME

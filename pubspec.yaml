@@ -1,0 +1,50 @@
+name: expense_manager
+description: "A new Flutter project."
+publish_to: 'none'
+version: 0.1.0+1
+
+environment:
+  sdk: ^3.13.4
+
+dependencies:
+  archive: ^4.3.0
+  crypto: ^3.0.7
+  cryptography: ^2.9.0
+  csv: ^8.0.0
+  drift: ^2.35.0
+  file_picker: ^13.1.0
+  fl_chart: ^1.3.2
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.4.3
+  flutter_secure_storage: ^11.2.0
+  http: ^1.6.0
+  image_picker: ^1.2.3
+  path: ^1.9.1
+  path_provider: ^2.1.6
+  pdfrx: ^2.6.5
+  pdfrx_engine: ^0.6.1
+  share_plus: ^13.3.0
+  sqlite3: ^3.7.0
+  uuid: ^4.6.0
+  xml: ^7.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  drift_dev: ^2.35.0
+  build_runner: ^2.16.1
+  pdf: ^3.13.1
+
+# Enables SQLite3MultipleCiphers (encrypted SQLite) via sqlite3's build hooks.
+# See https://drift.simonbinder.eu/platforms/encryption/ and docs/DATABASE.md.
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlite3mc
+
+flutter:
+  uses-material-design: true

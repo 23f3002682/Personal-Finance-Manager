@@ -1,0 +1,63 @@
+# Builds an unsigned Release iOS .ipa on macOS and uploads it as a CI artifact.
+# The .ipa is unsigned and must be re-signed by Sideloadly with a free Apple ID (D-002).
+# Runs on manual dispatch (workflow_dispatch) or push of phase-* tags.
+
+name: iOS unsigned build
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "phase-*"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: "ios-unsigned-${{ github.ref }}"
+  cancel-in-progress: true
+
+jobs:
+  build-ios:
+    runs-on: macos-15
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+
+      - name: Set up Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2.23.0
+        with:
+          channel: stable
+          flutter-version: "3.47.5"
+          cache: true
+
+      - name: Show Flutter version
+        run: flutter --version
+
+      - name: Install Dart/Flutter dependencies
+        run: flutter pub get
+
+      - name: Build unsigned iOS app
+        run: flutter build ios --release --no-codesign
+
+      - name: Package unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p build/ipa/Payload
+          cp -R build/ios/iphoneos/Runner.app build/ipa/Payload/
+          cd build/ipa
+          zip -qry PersonalFinanceManager-unsigned.ipa Payload
+
+      - name: Set short commit SHA
+        shell: bash
+        run: echo "SHORT_SHA=${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Upload unsigned IPA
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: "PersonalFinanceManager-unsigned-ipa-${{ github.run_number }}-${{ env.SHORT_SHA }}"
+          path: build/ipa/PersonalFinanceManager-unsigned.ipa
+          retention-days: 14
+          if-no-files-found: error
